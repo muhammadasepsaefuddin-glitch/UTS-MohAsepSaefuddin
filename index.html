@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pendaftaran Mahasiswa Baru</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f7fb;
+            padding:30px;
+        }
+
+        .container{
+            max-width:1100px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#1e3a5f;
+        }
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:15px;
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+        }
+
+        label{
+            margin-bottom:5px;
+            font-weight:bold;
+            color:#333;
+        }
+
+        input,
+        select{
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:14px;
+        }
+
+        .radio-group{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-top:8px;
+        }
+
+        .button-group{
+            margin-top:20px;
+            text-align:center;
+        }
+
+        .btn{
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-weight:bold;
+            margin:5px;
+            transition:0.3s;
+        }
+
+        .btn-save{
+            background:#1e88e5;
+            color:white;
+        }
+
+        .btn-save:hover{
+            background:#1565c0;
+        }
+
+        .btn-reset{
+            background:#e53935;
+            color:white;
+        }
+
+        .btn-reset:hover{
+            background:#c62828;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:30px;
+        }
+
+        table th{
+            background:#1e88e5;
+            color:white;
+        }
+
+        table th,
+        table td{
+            border:1px solid #ccc;
+            padding:10px;
+            text-align:center;
+        }
+
+        table tr:nth-child(even){
+            background:#f9f9f9;
+        }
+
+        .hasil{
+            margin-top:20px;
+            display:flex;
+            justify-content:space-between;
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        .lulus{
+            color:green;
+        }
+
+        .tidak{
+            color:red;
+        }
+
+        @media(max-width:768px){
+
+            .form-grid{
+                grid-template-columns:1fr;
+            }
+
+            .hasil{
+                flex-direction:column;
+                gap:10px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>FORM PENDAFTARAN MAHASISWA BARU</h2>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>Jumlah Input Data</label>
+            <input type="number" id="jumlah">
+        </div>
+
+        <div class="form-group">
+            <label>Kode Pendaftaran</label>
+            <input type="text" id="kode">
+        </div>
+
+        <div class="form-group">
+            <label>Nama Pendaftar</label>
+            <input type="text" id="nama">
+        </div>
+
+        <div class="form-group">
+            <label>Jenis Kelamin</label>
+
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="jk" value="Laki-Laki">
+                    Laki-Laki
+                </label>
+
+                <label>
+                    <input type="radio" name="jk" value="Perempuan">
+                    Perempuan
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Tempat Tes</label>
+
+            <select id="tempat">
+                <option value="">-- Pilih Tempat Tes --</option>
+                <option value="Gedung A">Gedung A</option>
+                <option value="Gedung B">Gedung B</option>
+                <option value="Viktor">Viktor</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Bulan Tes</label>
+            <input type="number" id="bulan" min="1" max="12">
+        </div>
+
+        <div class="form-group">
+            <label>Pendidikan Orang Tua</label>
+
+            <select id="ortu">
+                <option value="">-- Pilih Pendidikan --</option>
+                <option>SMA</option>
+                <option>D3</option>
+                <option>S1</option>
+                <option>S2</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nilai Matematika</label>
+            <input type="number" id="mat">
+        </div>
+
+        <div class="form-group">
+            <label>Nilai Bahasa Inggris</label>
+            <input type="number" id="ing">
+        </div>
+
+        <div class="form-group">
+            <label>Nilai Umum</label>
+            <input type="number" id="umum">
+        </div>
+
+    </div>
+
+    <div class="button-group">
+        <button class="btn btn-save" onclick="simpanData()">
+            SIMPAN
+        </button>
+
+        <button class="btn btn-reset" onclick="resetForm()">
+            RESET
+        </button>
+    </div>
+
+    <table id="tabelData">
+
+        <thead>
+
+            <tr>
+                <th>Kode</th>
+                <th>Nama</th>
+                <th>JK</th>
+                <th>Pendidikan Ortu</th>
+                <th>Tempat Tes</th>
+                <th>Bulan</th>
+                <th>MAT</th>
+                <th>ING</th>
+                <th>UMUM</th>
+                <th>Rata-rata</th>
+                <th>Keterangan</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+    <div class="hasil">
+        <div class="lulus">
+            Total Lulus : <span id="lulus">0</span>
+        </div>
+
+        <div class="tidak">
+            Total Tidak Lulus : <span id="tidak">0</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    let totalLulus = 0;
+    let totalTidak = 0;
+
+    function simpanData(){
+
+        let kode = document.getElementById("kode").value;
+        let nama = document.getElementById("nama").value;
+
+        let jk = document.querySelector('input[name="jk"]:checked');
+        jk = jk ? jk.value : "";
+
+        let tempat = document.getElementById("tempat").value;
+        let bulan = document.getElementById("bulan").value;
+        let ortu = document.getElementById("ortu").value;
+
+        let mat = parseFloat(document.getElementById("mat").value);
+        let ing = parseFloat(document.getElementById("ing").value);
+        let umum = parseFloat(document.getElementById("umum").value);
+
+        let rata = (mat + ing + umum) / 3;
+
+        let ket = "";
+
+        if(rata >= 70){
+            ket = "Lulus";
+            totalLulus++;
+        }
+        else if(rata >= 60){
+            ket = "Cadangan";
+        }
+        else{
+            ket = "Tidak Lulus";
+            totalTidak++;
+        }
+
+        document.getElementById("lulus").innerHTML = totalLulus;
+        document.getElementById("tidak").innerHTML = totalTidak;
+
+        let tabel = document.getElementById("tabelData")
+                    .getElementsByTagName('tbody')[0];
+
+        let row = tabel.insertRow();
+
+        row.insertCell(0).innerHTML = kode;
+        row.insertCell(1).innerHTML = nama;
+        row.insertCell(2).innerHTML = jk;
+        row.insertCell(3).innerHTML = ortu;
+        row.insertCell(4).innerHTML = tempat;
+        row.insertCell(5).innerHTML = bulan;
+        row.insertCell(6).innerHTML = mat;
+        row.insertCell(7).innerHTML = ing;
+        row.insertCell(8).innerHTML = umum;
+        row.insertCell(9).innerHTML = rata.toFixed(2);
+        row.insertCell(10).innerHTML = ket;
+
+    }
+
+    function resetForm(){
+
+        document.getElementById("kode").value = "";
+        document.getElementById("nama").value = "";
+        document.getElementById("tempat").value = "";
+        document.getElementById("bulan").value = "";
+        document.getElementById("ortu").value = "";
+        document.getElementById("mat").value = "";
+        document.getElementById("ing").value = "";
+        document.getElementById("umum").value = "";
+
+        let radio = document.getElementsByName("jk");
+
+        for(let i = 0; i < radio.length; i++){
+            radio[i].checked = false;
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
+```
